@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> NOR - Store </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="images/log NOR.png">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=BBH+Sans+Hegarty&family=Inconsolata:wght@200..900&family=Josefin+Slab:ital,wght@0,100..700;1,100..700&family=Karla:ital,wght@0,200..800;1,200..800&family=Micro+5+Charted&family=Patua+One&family=Playwrite+US+Trad+Guides&family=Silkscreen:wght@400;700&display=swap');
+
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            background-color: #F2EFEB;
+            font-family: "Karla", sans-serif;
+            overflow-x: hidden;
+        }       
+
+        main {
+            flex: 1; 
+        }
+
+        body {
+            margin: 0;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header figure {
+            max-width: 100px;
+            margin: 10px 0 0 10px;
+        }
+
+        header img {
+            width: 100%;
+            cursor: pointer;
+            transition: .3s ease;
+        }
+
+        header img:hover {
+            transform: scale(105%);
+        }
+
+        header ul {
+            display: flex;
+            list-style: none;
+            gap: 50px;
+        }
+
+
+        header ul li {
+            position: relative;
+            cursor: pointer;
+        }
+
+        header ul li:hover {
+            text-decoration: underline;
+        }
+
+        header a {
+            color: #000;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            list-style: none;
+            padding: 10px 0;
+            margin: 0;
+            min-width: 120px;         
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            border-radius: 6px;
+            z-index: 2;
+        }
+
+        .dropdown-menu li {
+            padding: 8px 15px;
+            white-space: nowrap;
+        }
+
+        .dropdown-menu li:hover {
+            background: #eee;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }   
+
+        header section {
+            display: flex;
+            gap: 30px;
+            margin-right: 20px;
+        }
+
+        header section img {
+            width: 30px;
+            transition: ease .3s;
+            cursor: pointer;
+        }
+
+        header section img:hover {
+            transform: scale(105%);
+        }
+
+        .faixa {
+            position: absolute;
+            position: fixed;
+            background-color: #2A3A40;
+            width: 40px;
+            height: 450px;
+            float: right;
+            top: 30%;
+            right: 0;
+            color: white;
+        }
+
+        .faixa h1 {
+            display: flex;
+            flex-direction: column; 
+            font-size: 22px;
+            margin-top: 60px;
+        }
+
+        .faixa h1 span {
+            transform: rotate(-90deg);
+            display: inline-block;
+            font-weight: bold;
+        }
+
+
+
+
+
+
+        main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid;
+            min-height: 50%;
+            max-height: 50%;
+            margin: 40px auto;
+            width: 80%;
+        }
+
+        main section {
+            display: flex;
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .carousel input {
+            display: none;
+        }
+
+        .slides {
+            display: flex;
+            height: 100%;
+            transition: transform .5s ease-in-out;
+        }
+
+        .slide {
+            flex: 0 0 100%;
+            height: 100%;
+            position: relative; 
+        }
+
+
+        .carousel-title {
+            position: absolute;
+            bottom: 10%; 
+            left: 30%;   
+            color: white;
+            font-size: 100px;
+            font-weight: 900;
+            text-shadow: 0 0 15px rgba(0,0,0,0.8);
+            z-index: 10;
+            width: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .carousel-title2 {
+            position: absolute;
+            bottom: 10%; 
+            left: 45%;   
+            color: white;
+            font-size: 100px;
+            font-weight: 900;
+            text-shadow: 0 0 15px rgba(0,0,0,0.8);
+            z-index: 10;
+            width: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .carousel-title3 {
+            position: absolute;
+            bottom: 10%; 
+            left: 55%;   
+            color: white;
+            font-size: 100px;
+            font-weight: 900;
+            text-shadow: 0 0 15px rgba(0,0,0,0.8);
+            z-index: 10;
+            width: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .carousel-title span {
+            color: #000;
+            text-shadow:
+            0 0 4px #fff,
+            0 0 8px #fff,
+            0 0 12px #fff;
+            margin-left: 20px;
+        }
+
+        .carousel-title2 span {
+            color: #000;
+            text-shadow:
+            0 0 4px #fff,
+            0 0 8px #fff,
+            0 0 12px #fff;
+            margin-left: 10px;
+        }
+
+        .carousel-title3 span {
+            margin-left: 50px;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+
+        #slide1:checked ~ .slides { transform: translateX(0%); }
+        #slide2:checked ~ .slides { transform: translateX(-100%); }
+        #slide3:checked ~ .slides { transform: translateX(-200%); }
+
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            z-index: 20;
+            filter: brightness(0) invert(1);
+        }
+
+        .arrow img {
+            width: 50px;
+            opacity: 0.8;
+            transition: .3s;
+        }
+
+        .arrow img:hover {
+            opacity: 1;
+        }
+
+        .left { left: 10px; }
+        .right { right: 10px; }
+
+
+        #slide1:checked ~ #left1 { display: block; }
+        #slide1:checked ~ #right1 { display: block; }
+
+        #slide2:checked ~ #left2 { display: block; }
+        #slide2:checked ~ #right2 { display: block; }
+
+        #slide3:checked ~ #left3 { display: block; }
+        #slide3:checked ~ #right3 { display: block; }
+
+        .arrow { display: none; }
+
+
+
+        main .controller1 img {
+            width: 60px; 
+        }
+        
+        main .controller2 img {
+            width: 60px; 
+        }
+
+
+
+
+
+
+        .faixa_produtos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 60px;
+            text-decoration: underline;
+        }
+
+
+
+
+
+        .produtos {
+            display: flex;
+            gap: 20px;
+            justify-content: space-between;
+            width: 80%;
+            min-height: 350px;
+            margin: 40px auto;
+        }
+
+        .produtos section {
+            gap: 20px;
+        }
+
+        .produtos figure {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid;
+            max-width: 300px;
+            max-height: 300px;
+            margin: 0;
+            padding: 6px;
+            border-radius: 10px;
+            transition: .3s ease;
+            
+        }
+
+        .produtos figure:hover {
+            transform: scale(105%);
+        }
+
+        .produtos figure img {
+            max-height: 300px;
+            width: 100%;
+            padding: 0; 
+            cursor: pointer;
+            border-radius: 10px;
+            margin-top: 40px;
+        }
+
+        .produtos figure img:hover {
+            filter: brightness(60%);
+        }
+
+        .produtos figure .info {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .produtos figure h4 {
+            margin: 0;
+        }
+
+        .fav {
+            margin-left: auto; 
+            cursor: pointer;
+        }
+
+
+        .produtos figure a {
+            color: grey;
+            margin-left: 20px;
+        }
+
+        .img-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .circle {
+            position: absolute;
+            top: 10px;      
+            left: 10px; 
+            width: 50px;    
+            height: 50px;
+            background-color: #2A3A40; 
+            border-radius: 50%;
+            z-index: 3;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            font-weight: bold;
+            pointer-events: none;
+        }
+
+        .circle p {
+            font-size: 16px;
+            margin: 5px 0 0 0;
+        }
+
+        .img-container img {
+            width: 100%;
+            display: block;
+            transition: filter 0.3s ease-in-out;
+        }
+
+        .img-container:hover img {
+            filter: brightness(60%);
+        }
+
+
+        .hover-icon {
+            position: absolute;
+            top: 40%;
+            left: 45%;
+            font-size: 50px;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none; 
+        }
+
+        .img-container:hover .hover-icon {
+            opacity: 1;
+        }
+
+
+        
+
+
+
+
+        .categorias {
+            display: flex;
+            flex-direction: column;
+            min-height: 270px;
+            max-height: 270px;
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        .categorias section {
+            display: flex;
+            flex: 1;
+            height: 100%;
+            justify-content: space-between;
+        }
+
+        .categorias section figure {
+            border: 3px solid #2A3A40;
+            margin: 35px 0 0 0;
+            width: 35%;
+            height: 50%;
+            border-radius: 100%;
+            cursor: pointer;
+            transition: .3s ease;
+        }
+
+        .categorias section figure:hover {
+            transform: scale(105%);
+        }
+
+        .cat-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .categoria_moletom {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid;
+            width: 100%;
+            height: 80%;
+        }
+
+        .categoria_moletom img {
+            width: 75%;
+            height: 75%;
+        }
+
+        .cat-text {
+            margin-top: 10px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .categorias h1 {
+            display: flex;
+            justify-content: center;
+            text-decoration: underline;
+        }
+
+
+
+
+
+
+        .banner_promocoes {
+            min-height: 500px;
+            max-height: 500px;
+            width: 80%;
+            margin: 0 auto;
+            margin-top: 50px;
+        }
+
+        .banner_promocoes h1 {
+            display: flex;
+            justify-content: center;
+        }
+
+        .banner_promocoes section {
+            display: flex;
+            flex: 1;
+            height: 100%;
+            justify-content: space-between;
+            gap: 100px;
+        }
+
+        .banner_promocoes section figure {
+            border: 1px solid;
+            margin: 0;
+            width: 100%;
+            height: 80%;
+        }
+
+        .banner_promocoes article {
+            float: right;
+            border: 1px solid;
+            height: 100%;
+            width: 50%;
+            border-top-left-radius: 150px;
+            background-color: #2A3A40;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .banner_promocoes article img {
+            width: 400px;
+        }
+
+        .banner_promocoes div {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            height: 35%;
+            width: 30%;
+            left: 15%;
+            margin-top: 50px;
+            position: absolute;
+        }
+
+        .banner_promocoes div h1 {
+            font-size: 50px;
+        }
+
+        .banner_promocoes div h3 {
+            position: relative;
+            bottom: 50px;
+        }
+
+        .banner_promocoes div h4 {
+            position: relative;
+            bottom: 70px;
+        }
+
+        .banner_promocoes div h5 {
+            position: relative;
+            bottom: 90px;
+        }
+
+        .banner_promocoes div a {
+            font-size: 50px;
+        }
+
+        .banner_promocoes button {
+            position: relative;
+            bottom: 100px;
+            width: 26%;
+            background-color: #2A3A40;
+            color: #fff;
+            border-radius: 5px;
+        }
+
+
+
+
+
+
+
+        .banners {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            width: 80%;
+            height: 70%;
+            margin: 0 auto;
+        }
+
+        .banners figure {
+            margin: 0;
+            overflow: hidden;
+            position: relative; 
+        }
+
+        .banners figure img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            display: block;
+            transition: filter .3s ease;
+        }
+
+        .banners figure:hover img {
+            filter: brightness(60%);
+        }
+            
+        .banners figure img.banner-logo {
+            width: 250px;   
+            height: auto;   
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity .25s ease, transform .25s ease;
+            pointer-events: none;
+            display: block;
+            z-index: 5;
+        }
+
+        .banners figure:hover img.banner-logo {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1); 
+        }
+
+
+
+
+
+
+        .faq {
+            min-width: 80%;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 16px;
+            color: #000;
+        }
+
+        .faq h2 {
+            text-align: center;
+            color: #2A3A40;
+            text-decoration: underline;
+            margin-bottom: 25px;
+        }
+
+        .faq img {
+            width: 70px;
+            margin-top: 5px;
+        }
+
+        .faq details {
+            background-color: #Fff;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            padding: 15px 20px;
+            border-left: 5px solid;
+            transition: background 0.3s ease;
+        }
+
+        .faq summary {
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+
+
+
+
+
+
+
+
+
+        footer {
+            display: flex;
+            justify-content: center;
+            background-color: #2A3A40;
+            margin-top: 40px;
+            color: white;
+        }
+
+        .footer_content {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .footer_content img {
+            width: 200px; 
+        }
+
+
+        .footer_content p {
+            max-width: 500px;
+            margin: 10px auto;
+            line-height: 28px;
+            font-size: 14px;
+        }
+
+        .footer_content ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            width: 100%; 
+        }
+
+        .footer_content ul li a {
+            text-decoration: none;
+            color: white;
+        }
+
+        .footer_content ul li a i {
+            font-size: 1.1rem;
+            transition: color .4s ease;
+        }
+
+        .footer_content ul li a:hover {
+            color: aqua;
+        }
+
+        .footer-bottom {
+            background: #000;
+            width: 100%;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 14px;
+            word-spacing: 2px;
+            text-transform: capitalize;
+        }
+
+    </style>
+</head>
+
+
+
+
+<body>
+    <header> 
+    <figure>
+        <img src="images/log NOR.png">
+    </figure>
+    <ul>
+        <li> Início </li>
+        <li> Produtos </li>
+
+        <li class="dropdown"> Contato
+            <ul class="dropdown-menu">
+                <li>Email</li>
+                <li>WhatsApp</li>
+                <a href="https://www.instagram.com/norstore__/" target="_blank"><li>Instagram</li></a>
+            </ul>
+        </li>
+    </ul>
+
+    <section>
+        <img src="images/search.png">
+        <img src="images/shopping.png">  
+    </section>
+</header>
+
+<div class="faixa">
+    <h1>
+        <span>!</span>
+        <span>S</span>
+        <span>E</span>
+        <span>Õ</span>
+        <span>Ç</span>
+        <span>O</span>
+        <span>M</span>
+        <span>O</span>
+        <span>R</span>
+        <span>P</span>
+    </h1>
+</div>
+
+
+
+<main>
+    <div class="carousel">
+
+        <input type="radio" name="carousel" id="slide1" checked>
+        <input type="radio" name="carousel" id="slide2">
+        <input type="radio" name="carousel" id="slide3">
+
+        <div class="slides">
+            <div class="slide">
+                <img src="images/carrossel1.png">
+            <h1 class="carousel-title"> <span>BLACK</span> FRIDAY!</h1>
+            </div>
+            <div class="slide">
+                <img src="images/carrossel2.png">
+            <h1 class="carousel-title2"> ESTAMPAS <span> ESCURAS! </span> </h1>
+            </div>
+            <div class="slide">
+                <img src="images/carrossel3.png">
+            <h1 class="carousel-title3"> <span> SETOR </span> INFANTIL! </h1>
+            </div>
+        </div>
+
+        <label for="slide3" class="arrow left" id="left1">
+            <img src="images/left-arrow.png">
+        </label>
+        <label for="slide1" class="arrow left" id="left2">
+            <img src="images/left-arrow.png">
+        </label>
+        <label for="slide2" class="arrow left" id="left3">
+            <img src="images/left-arrow.png">
+        </label>
+
+        <label for="slide2" class="arrow right" id="right1">
+            <img src="images/right-arrow.png">
+        </label>
+        <label for="slide3" class="arrow right" id="right2">
+            <img src="images/right-arrow.png">
+        </label>
+        <label for="slide1" class="arrow right" id="right3">
+            <img src="images/right-arrow.png">
+        </label>
+
+    </div>
+</main>
+
+    <div class="faixa_produtos">
+        <h1> Produtos </h1>
+    </div>
+
+
+
+    <section class="produtos">
+        <figure class="produto">
+    <div class="img-container">
+        <img src="images/polvobranco.png">
+
+        <div class="circle">
+            <p>50%</p>
+            <p>OFF</p>
+        </div>
+
+        <i class="fa-solid fa-bag-shopping hover-icon"></i>
+    </div>
+
+    <div class="info">
+        <h4>Moletom Polvo <a>R$60,50</a></h4>
+        <i class="fa-regular fa-heart fav"></i>
+    </div>
+</figure>
+
+
+
+        <figure class="produto">
+    <div class="img-container">
+
+        <img src="images/peixebranco.png">
+        <div class="circle">
+            <p>50%</p>
+            <p>OFF</p>
+        </div>
+
+
+        <i class="fa-solid fa-bag-shopping hover-icon"></i>
+    </div>
+
+    <div class="info">
+        <h4>Moletom Peixe <a>R$60,50</a></h4>
+        
+        <i class="fa-regular fa-heart fav"></i>
+    </div>
+</figure>
+
+        <figure class="produto">
+    <div class="img-container">
+        <img src="images/lagostabranco.png">
+
+        <div class="circle">
+            <p>50%</p>
+            <p>OFF</p>
+        </div>
+
+        <i class="fa-solid fa-bag-shopping hover-icon"></i>
+    </div>
+
+    <div class="info">
+        <h4>Moletom Lagosta <a>R$60,50</a></h4>
+        <i class="fa-regular fa-heart fav"></i>
+    </div>
+</figure>
+
+<figure class="produto">
+    <div class="img-container">
+        <img src="images/raiabranco.png">
+
+        <div class="circle">
+            <p>50%</p>
+            <p>OFF</p>
+        </div>
+
+        <i class="fa-solid fa-bag-shopping hover-icon"></i>
+    </div>
+
+    <div class="info">
+        <h4>Moletom Raia <a>R$60,50</a></h4>
+        <i class="fa-regular fa-heart fav"></i>
+    </div>
+</figure>
+    </section>
+
+    <section class="produtos">
+        <figure class="produto">
+    <div class="img-container">
+        <img src="images/polvopreto.png">
+
+        <div class="circle">
+            <p>50%</p>
+            <p>OFF</p>
+        </div>
+
+        <i class="fa-solid fa-bag-shopping hover-icon"></i>
+    </div>
+
+    <div class="info">
+        <h4>Moletom Escuro Polvo <a>R$60,50</a></h4>
+        <i class="fa-regular fa-heart fav"></i>
+    </div>
+</figure>
+
+
+
+        <figure class="produto">
+    <div class="img-container">
+
+        <img src="images/peixepreto.png">
+        <div class="circle">
+            <p>50%</p>
+            <p>OFF</p>
+        </div>
+
+
+        <i class="fa-solid fa-bag-shopping hover-icon"></i>
+    </div>
+
+    <div class="info">
+        <h4>Moletom Escuro Peixe <a>R$60,50</a></h4>
+        
+        <i class="fa-regular fa-heart fav"></i>
+    </div>
+</figure>
+
+        <figure class="produto">
+    <div class="img-container">
+        <img src="images/lagostapreto.png">
+
+        <div class="circle">
+            <p>50%</p>
+            <p>OFF</p>
+        </div>
+
+        <i class="fa-solid fa-bag-shopping hover-icon"></i>
+    </div>
+
+    <div class="info">
+        <h4>Moletom Escuro Lagosta <a>R$60,50</a></h4>
+        <i class="fa-regular fa-heart fav"></i>
+    </div>
+</figure>
+
+<figure class="produto">
+    <div class="img-container">
+        <img src="images/raiapreto.png">
+
+        <div class="circle">
+            <p>50%</p>
+            <p>OFF</p>
+        </div>
+
+        <i class="fa-solid fa-bag-shopping hover-icon"></i>
+    </div>
+
+    <div class="info">
+        <h4>Moletom Escuro Raia  <a>R$60,50</a></h4>
+        <i class="fa-regular fa-heart fav"></i>
+    </div>
+</figure>
+    </section>
+
+
+
+
+    
+
+<div class="categorias">
+    <h1> Navegue por categoria </h1>
+    <section>
+
+        <div class="cat-box">
+            <figure class="categoria_moletom">
+                <img src="images/jacket.png">
+            </figure>
+            <p class="cat-text"> Jaqueta </p>
+        </div>
+
+        <div class="cat-box">
+            <figure class="categoria_moletom">
+                <img src="images/sweater.png">
+            </figure>
+            <p class="cat-text"> Suéter </p>
+        </div>
+
+        <div class="cat-box">
+            <figure class="categoria_moletom">
+                <img src="images/sweatshirt.png">
+            </figure>
+            <p class="cat-text"> Casaco </p>
+        </div>
+
+        <div class="cat-box">
+            <figure class="categoria_moletom">
+                <img src="images/hoodie.png">
+            </figure>
+            <p class="cat-text"> Moletom </p>
+        </div>
+
+        <div class="cat-box">
+            <figure class="categoria_moletom">
+                <img src="images/cap.png">
+            </figure>
+            <p class="cat-text"> Boné </p>
+        </div>
+
+    </section>
+</div>
+
+
+
+    <div class="banner_promocoes">
+        <section>
+            <figure>
+                <div>
+                    <h1> MOLETONS </h1>
+                    <h3> DIVERSOS TAMANHOS</h3>
+                    <h4> A PARTIR DE </h4>
+                    <h5> R$ <a>49,99</a> </h5>
+                    <button> CONFIRA </button>
+                </div>
+                <article>
+                    <img src="images/logo NORbranca.png">
+                </article>
+            </figure>
+        </section>
+    </div>
+
+
+
+    <div class="banners">
+    <figure>
+        <img src="images/banner1.jpg">
+        <img class="banner-logo" src="images/logo NORbranca.png">
+    </figure>
+
+    <figure>
+        <img src="images/banner2.jpg">
+        <img class="banner-logo" src="images/logo NORbranca.png">
+    </figure>
+
+    <figure>
+        <img src="images/banner3.png">
+        <img class="banner-logo" src="images/logo NORbranca.png">
+    </figure>
+</div>
+
+<section class="faq">
+    <h2>Dúvidas ?</h2>
+
+    <details>
+        <summary>O que é a NOR?</summary>
+        <img src="images/log NOR.png">
+        <p>
+            A <strong>NOR</strong> é uma marca criada com o propósito de oferecer peças autênticas, com identidade própria e foco no estilo urbano. Nascemos da vontade de trazer roupas confortáveis, criativas e com personalidade — fugindo do básico e do comum.
+        </p>
+        <p>
+            Nosso nome, <strong>"NOR"</strong>, vem da ideia de “nem isso, nem aquilo”: liberdade total para criar sem seguir padrões, modinhas ou limitações.
+        </p>
+        <p>
+            Cada peça é pensada para entregar estilo, conforto e durabilidade. Nossa missão é fazer você se sentir bem sendo você mesmo.
+        </p>
+    </details>
+
+    <details>
+        <summary>Nossos Produtos ?</summary>
+        <img src="images/log NOR.png">
+        <p>Todos os nossos moletons são produzidos com tecido PA: 50% algodão e 50% poliéster.</p>
+        <p>O interior é flanelado, garantindo conforto e isolamento térmico.</p>
+        <p>Capuz com regulagem e cordão reforçado.</p>
+        <p>Estampas produzidas em serigrafia (silk), garantindo maior durabilidade.</p>
+        <p>Disponível em cores claras e escuras, conforme estoque.</p>
+    </details>
+
+    <details>
+        <summary>Como lavar ?</summary>
+        <img src="images/log NOR.png">
+        <p>Lavar à mão ou na máquina no modo delicado.</p>
+        <p>Evitar produtos com alvejante.</p>
+        <p>Não usar água quente.</p>
+        <p>Secar à sombra.</p>
+        <p>Não usar secadora.</p>
+        <p>Não deixar de molho por longos períodos.</p>
+        <p>Passar pelo avesso para preservar a estampa.</p>
+    </details>
+
+    <details>
+        <summary>Tamanhos ?</summary>
+        <img src="images/log NOR.png">
+        <p>Nossos produtos possuem os tamanhos P, M e G (adulto).</p>
+        <p>Modelagem padrão: nem grande demais, nem pequena demais.</p>
+        <p>Para escolher corretamente, recomendamos verificar a tabela de medidas disponível na página do produto.</p>
+    </details>
+
+    <details>
+        <summary>Pagamento ?</summary>
+        <img src="images/log NOR.png">
+        <p>Aceitamos as principais formas de pagamento:</p>
+        <p>• PIX (com confirmação imediata)</p>
+        <p>• Cartões de crédito: Visa, Mastercard, Elo e outros</p>
+        <p>• Cartão de débito</p>
+        <p>• Boleto bancário (compensação em até 1 dia útil)</p>
+    </details>
+
+    <details>
+        <summary>Entregas ?</summary>
+        <img src="images/log NOR.png">
+        <p>Enviamos para toda a Baixada Santista e demais regiões do Brasil.</p>
+        <p>As entregas são realizadas pelos Correios ou transportadoras parceiras.</p>
+        <p>O valor do frete varia de acordo com o CEP e o peso total do pedido.</p>
+        <p>Prazo médio de entrega: 3 a 7 dias úteis na Baixada; pode variar para outras regiões.</p>
+        <p>Em períodos de alta demanda (Black Friday, fim de ano), podem ocorrer atrasos.</p>
+    </details>
+
+    <details>
+        <summary>Trocas e Devoluções</summary>
+        <img src="images/log NOR.png">
+        <p>Você tem até 7 dias corridos após o recebimento para solicitar devolução ou troca, conforme o Código de Defesa do Consumidor.</p>
+        <p>Se o produto apresentar defeito de fabricação, a troca é gratuita.</p>
+        <p>Para solicitar, basta nos enviar uma mensagem ou e-mail informando o número do pedido e o problema.</p>
+    </details>
+
+    <details>
+    <summary>Segurança</summary>
+    <img src="images/log NOR.png">
+    <p>Todos os dados informados no site são protegidos por criptografia, garantindo que suas informações pessoais e de pagamento permaneçam seguras.</p>
+    <p>Não armazenamos dados completos de cartões de crédito, o processamento é feito por operadoras confiáveis e certificadas.</p>
+    <p>Seu acesso é protegido por conexão segura (HTTPS), impedindo interceptações.</p>
+    <p>Jamais solicitamos senhas ou dados sensíveis por e-mail, WhatsApp ou redes sociais. Caso receba algo suspeito, entre em contato conosco.</p>
+</details>
+</section>
+
+
+
+
+    <footer>
+        <div class="footer_content">
+            <img src="images/logo NORbranca.png">
+             <p> A <strong>NOR</strong> é uma marca criada para quem busca estilo, autenticidade e liberdade. 
+                Desenvolvemos peças confortáveis, criativas e com identidade própria, feitas para quem 
+                não segue padrões, mas cria os seus. Vista o que você sente. Vista NOR. 
+            </p>
+            <ul>
+               <li><a href="#"><i class="fa-brands fa-x-twitter"></i></a></li>
+               <li><a href="#"><i class="fa-brands fa-facebook"></i></a></li> 
+               <li><a href="https://www.instagram.com/norstore__/" target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
+               <li><a href="#"><i class="fa-brands fa-youtube"></i></a></li>
+            </ul>
+            <div class="footer-bottom">
+                <p>copyright &copy;2025 NOR Store.</p>
+            </div>
+        </div>
+    </footer>
+    
+</body>
+</html>
